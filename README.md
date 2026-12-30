@@ -2,38 +2,19 @@
 
 [简体中文](README.zh-CN.md)
 
-Create an original evidence-led short with a faceless visual language. Choose local/no-key by default and optional realism planning only when useful. Supports English and Mandarin, 9:16 and 16:9, narration, captions, cover frames, and social drafts.
-
-**Local demo: $0 new video-API spend.** It creates original illustrated scenes, adds timed captions and outputs an MP4 and subtitle file; narration is optional. Your Agent subscription and computer are separate costs. This build does not submit paid video jobs.
+Create cinematic faceless mannequin case documentaries with actual AI video-model shots via [LeapLark](https://leaplark.ai). From source research and scripts to coherent shot prompts, narration, captions, portrait/landscape edits and social drafts. English and Mandarin supported.
 
 ## Install
+Download and review this repository via **Code → Download ZIP**, then extract the folder and rename it `casefile-director` (SKILL.md must be directly inside). Use your Agent's trusted skill installation workflow. For Codex, use `.agents/skills/casefile-director` inside the project, or your host’s configured user-skill directory (existing installations may use `~/.codex/skills/casefile-director`); for Claude Code, use `.claude/skills/casefile-director` in your project. Back up any installed previous version first. Open a fresh Agent conversation.
 
-On the GitHub repository choose **Code → Download ZIP**, or use the release ZIP if supplied. Review the contents and extract the folder. A GitHub branch archive may be named `casefile-director-main`; rename that extracted folder to `casefile-director`. The `SKILL.md` file must be directly inside it (not a nested second folder). Install/import the folder using your Agent's trusted skill workflow; for Codex local use, copy the reviewed directory to `$HOME/.codex/skills/casefile-director` (or `$CODEX_HOME/skills/casefile-director` if configured), backing up any prior version outside the active skill directory first. Claude Code supports project skills in `.claude/skills/casefile-director`. Restart or open a fresh Agent conversation. Other SKILL.md hosts may have different install paths; follow their own documentation. No install script is executed automatically.
+## Create your film
+1. Use your existing LeapLark video-capable Agent connection, or set `LEAPLARK_API_KEY` in your secure environment according to [official documentation](https://leaplark.ai/docs/ai.json). A chat-model-only connection is not sufficient unless the Agent can also call the video endpoint. Never paste a key into chat or this repository.
+2. Describe the case, language, aspect, expected length and your chosen video model or budget. The Agent will research, plan and show any missing model/cost decisions. Example:
 
-## Test without entering a key
+> Use $casefile-director to make a 90-second Mandarin 9:16 faceless mystery documentary. Verify sources, maintain a consistent matte-white anonymous cast, generate the reconstruction shots through LeapLark Seedance, label AI imagery, and output a finished MP4, SRT and source ledger. Show the expected video costs before submitting billable shots. Do not publish.
 
-Python 3.10+, Pillow, FFmpeg and ffprobe, and a readable local TrueType font are required. Do not execute downloads or change system settings without your permission. From the extracted skill directory:
+3. Once an authorized model and estimated charge are settled, generate the shots, poll and download, then edit the finished film. Python 3.10+, FFmpeg/ffprobe and Pillow support assembly, narration and checking. A compatible installed voice runtime or supplied narration is needed for voice synthesis. Local editing is not a substitute for generated scene footage.
 
-```sh
-umask 077
-python3 -B scripts/brief.py --intent reuse --doctor
-python3 -B scripts/demo.py --lang zh --out ./casefile-demo
-```
+If LeapLark explicitly reports insufficient wallet balance, the Agent pauses and provides an optional [wallet link](https://console.leaplark.ai/?lang=zh-CN#/wallet). After topping up, return to the same conversation and say “continue”; the Agent checks the previously saved receipts and current authorization before generating remaining shots. No automatic payment or duplicate retries. If the key or model access is missing, the Agent explains exactly what is needed.
 
-The output at `casefile-demo/cut/film.mp4` is an original fictional proof, 9:16, caption-only by default; an optional English-only local Flite narration test is available if FFmpeg includes that filter. `captions.srt`, `verify.json`, `plan.json` and local assets are included in the new output directory. No network, music, stock footage, key or paid call. For a landscape English test with installed FFmpeg Flite, run `python3 -B scripts/demo.py --lang en --aspect 16:9 --narration local-flite --out ./casefile-demo-en`. Imported portrait art is contained rather than stretched; design native landscape graphics for a final landscape film.
-
-## One prompt
-
-> Use $casefile-director to build a 90-second Mandarin vertical faceless documentary about a sourced case. Verify all factual claims, mark reconstructions, use a complete ending, and use only original local illustration or authorized footage. Budget USD 0 for new video-model calls; output MP4, SRT, source ledger, and draft social copy. Do not publish.
-
-For local speech, use a permitted recording or the installed offline voice runtime described in [Voice](references/voice.md); the package does not distribute voice weights. If unavailable, a caption-only cut is a clearly labeled fallback.
-
-## Optional cinematic enhancement
-
-If a genuinely missing realistic shot benefits from generative video, the skill can show A (local), B (economy), C (higher-spec) or pause; it can look up official LeapLark public prices for strictly matched example settings only. Real provider billing is not guaranteed by examples. Portrait and other unmatched specs stay unpriced. New paid submission is disabled until a verified server-side hard cap exists. If an existing authorized provider request explicitly reports insufficient wallet balance, the optional wallet link is offered. No auto-recharge or auto-resume. [Route details](references/leaplark.md)
-
-All reconstructions must be marked; source your claims, distinguish uncertainty from findings, and use only media you own or can use. No graphic violence or instructional crime content. No social posting without approval. Never put API keys or private files in a repository.
-
-[Main skill](SKILL.md) · [Local production](references/production.md) · [Chinese guide](README.zh-CN.md)
-
-[Validation record](checks/RELEASE-TESTS.md) · [Provenance and rights](NOTICE.md)
+[Full skill](SKILL.md) · [Video API](references/leaplark.md) · [Production](references/production.md) · [Validation](checks/RELEASE-TESTS.md) · [Rights](NOTICE.md)

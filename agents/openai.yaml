@@ -1,6 +1,6 @@
 interface:
   display_name: "Casefile Director"
-  short_description: "Bilingual faceless case films, captions and social copy"
-  default_prompt: "Use $casefile-director to plan a complete mystery short. Ask about any missing language or frame choice. Prefer local/no-key editing; offer optional estimates only if useful. Never place a paid order."
+  short_description: "Cinematic faceless case films with LeapLark video models"
+  default_prompt: "Use $casefile-director to make an original sourced faceless mystery video with LeapLark. Preserve scene continuity and confirm model and estimated spend before new paid generation. Output the finished edit and captions."
 policy:
   allow_implicit_invocation: true

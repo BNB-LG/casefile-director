@@ -1,6 +1,6 @@
 # Local production
 
-Work in one episode directory outside the skill. Keep earlier versions. Use Python 3.10+, FFmpeg and ffprobe on PATH, Pillow and a local TrueType font for the picture. Supply an absolute font with `--font` if detection fails. No commands below require a video account. Never install dependencies, download models or change system settings silently.
+Work in one episode directory outside the skill. Keep earlier versions. Use Python 3.10+, FFmpeg and ffprobe on PATH, Pillow and a local TrueType font for the picture. Supply an absolute font with `--font` if detection fails. These commands assemble the downloaded video-model footage, narration and captions; they do not generate the scene footage. Never install dependencies, download models or change system settings silently.
 
 ## Local readiness and voice
 
@@ -21,10 +21,6 @@ Use `--lang zh` on both commands for a Mandarin cut. Write one pair of localized
 
 For imported audio, align cues to the recording. Direct edits can reference an existing local WAV and captions in plan.json, skipping synthesis and boards. Check the sound at actual playback speed.
 
-## No-key demonstration and original illustration
-
-For an original local portrait proof with no network or video-model call, run `python3 -B "$SK/scripts/demo.py" --lang zh --out demo-v1`. It creates an explicitly fictional caption-only video, with new procedural visuals, SRT, plan and verification metadata. It is not evidence of a real case, and is not a substitute for a finished voiced documentary. Choose or draw your own assets based on sourced context; never reuse third-party footage without rights.
-
 ## Final edit
 
 Place assets inside the plan's directory. Copy timing.json captions to the plan, preserving the actual times. Shots start at zero, advance strictly, and end at the next cut or the measured voice duration plus tail. For example, with a 6-second recording and two 5-second videos, this plan needs 3.6 seconds of the first source and 4.4 of the second.
@@ -40,7 +36,7 @@ Place assets inside the plan's directory. Copy timing.json captions to the plan,
 }
 ```
 
-Optional keys include bed, bed_gain and effects such as `[{"at":1.2,"src":"wind.wav","gain":0.08}]`. For a still, use zoom such as [1,1.05] and focus such as [0.5,0.4]. Use stills for intentional inserts. Preserve real motion in action shots. Render proof graphics to local clips first. All raw clip audio is discarded. Use only original or user-authorized audio; otherwise leave music out.
+Optional keys include bed, bed_gain and effects such as `[{"at":1.2,"src":"wind.wav","gain":0.08}]`. For a still, use zoom such as [1,1.05] and focus such as [0.5,0.4]. Use stills for intentional inserts. Preserve real motion in action shots. Use generated video-model footage for reconstruction scenes. Editorial diagrams and titles are supporting overlays, not a substitute for generated footage. All raw clip audio is discarded. Use an existing authorized score if available, otherwise leave it out.
 
 ```sh
 python3 -B "$SK/scripts/render.py" plan.json --out cut-v1 --check
