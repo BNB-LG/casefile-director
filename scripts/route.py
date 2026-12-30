@@ -23,11 +23,10 @@ class DenyRedirect(urllib.request.HTTPRedirectHandler):
 
 def get_public():
     # Fixed HTTPS GET destinations only. No key, private prompt, user agent identity or body.
-    # Refuse proxy/TLS overrides instead of bypassing a managed network.
-    if any(os.environ.get(k) for k in ("HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY", "https_proxy", "http_proxy", "all_proxy", "SSL_CERT_FILE", "SSL_CERT_DIR", "CURL_CA_BUNDLE", "REQUESTS_CA_BUNDLE")):
-        raise ValueError("Network configuration requires administrator review.")
+    # Honor the host's configured HTTPS proxy and trusted certificate store.
+    # Public GET only; runtime TLS verification remains enabled.
     sslctx = ssl.create_default_context()
-    op = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=sslctx), DenyRedirect())
+    op = urllib.request.build_opener(urllib.request.HTTPSHandler(context=sslctx), DenyRedirect())
     vals = []
     for url in SOURCES:
         with op.open(urllib.request.Request(url, headers={"Accept": "application/json"}, method="GET"), timeout=8) as response:
