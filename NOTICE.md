@@ -1,0 +1,5 @@
+# Provenance and rights
+
+This candidate is derived from the author's existing local Casefile Director workflow and newly authored route and procedural-demo code. The package contains no third-party film/audio clips, reference screenshots, account credentials, raw API responses, proprietary receipts, voice weights, personal workstation paths or real case media. The fictional sample uses original illustrated assets generated from source by demo.py. No soundtrack is included. Optional voice synthesis uses only separately installed, authorized runtimes and their own licenses; no voice weights are redistributed. FFmpeg, Pillow and optional TTS dependencies remain under their respective licenses.
+
+The earlier private skill contained no explicit distribution license. No new license is assigned in this candidate; the repository owner should choose an appropriate license after confirming rights. Do not describe the code as permissively licensed until that is done. Use only original or appropriately authorized footage, diagrams, audio and stories in outputs. The package is not a guarantee of model costs, revenue, views, or platform approval.
