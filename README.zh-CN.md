@@ -10,13 +10,11 @@
 
 https://github.com/user-attachments/assets/a102fb83-00aa-4fc5-aaee-4418dadb7dc5
 
-[观看或下载竖屏 MP4](https://github.com/user-attachments/assets/a102fb83-00aa-4fc5-aaee-4418dadb7dc5)
-
 **02 · 横屏电影感镜头（4 秒）** — 实际通过 LeapLark Seedance 2.0 Mini 视频 API 生成并成功下载的单镜头，不是整期成片。
 
 https://github.com/user-attachments/assets/aaff7aa2-46b0-4e5b-904f-ad2abf42f152
 
-[观看或下载横屏 MP4](https://github.com/user-attachments/assets/aaff7aa2-46b0-4e5b-904f-ad2abf42f152) · [真实调用验收](checks/RELEASE-TESTS.md)
+[真实调用验收](checks/RELEASE-TESTS.md)
 
 ## 为什么值得尝试无脸男案件解说？
 

@@ -10,13 +10,11 @@ Create cinematic faceless mannequin case documentaries with actual AI video-mode
 
 https://github.com/user-attachments/assets/a102fb83-00aa-4fc5-aaee-4418dadb7dc5
 
-[Watch or download the portrait MP4](https://github.com/user-attachments/assets/a102fb83-00aa-4fc5-aaee-4418dadb7dc5)
-
 **02 · Cinematic landscape shot (4s)** — an actual LeapLark Seedance 2.0 Mini video API test, successfully generated and downloaded. This is one shot, not a complete documentary.
 
 https://github.com/user-attachments/assets/aaff7aa2-46b0-4e5b-904f-ad2abf42f152
 
-[Watch or download the landscape MP4](https://github.com/user-attachments/assets/aaff7aa2-46b0-4e5b-904f-ad2abf42f152) · [Live test evidence](checks/RELEASE-TESTS.md)
+[Live test evidence](checks/RELEASE-TESTS.md)
 
 ## Why faceless case documentaries?
 
