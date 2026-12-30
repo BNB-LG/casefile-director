@@ -4,6 +4,26 @@
 
 Create cinematic faceless mannequin case documentaries with actual AI video-model shots via [LeapLark](https://leaplark.ai). From source research and scripts to coherent shot prompts, narration, captions, portrait/landscape edits and social drafts. English and Mandarin supported.
 
+## Watch the results
+
+**01 · Portrait documentary excerpt (9:16, 16s)** — a silent preview from an earlier Chinese-language AI reconstruction, edited from previously generated footage. This is an example of the intended finished style, not a new full-episode API test.
+
+https://github.com/user-attachments/assets/a102fb83-00aa-4fc5-aaee-4418dadb7dc5
+
+[Watch or download the portrait MP4](https://github.com/user-attachments/assets/a102fb83-00aa-4fc5-aaee-4418dadb7dc5)
+
+**02 · Cinematic landscape shot (4s)** — an actual LeapLark Seedance 2.0 Mini video API test, successfully generated and downloaded. This is one shot, not a complete documentary.
+
+https://github.com/user-attachments/assets/aaff7aa2-46b0-4e5b-904f-ad2abf42f152
+
+[Watch or download the landscape MP4](https://github.com/user-attachments/assets/aaff7aa2-46b0-4e5b-904f-ad2abf42f152) · [Live test evidence](checks/RELEASE-TESTS.md)
+
+## Why faceless case documentaries?
+
+Faceless 3D-style reconstructions make it possible to build a recognizable series without appearing on camera. The research → narrative → AI reconstruction → captions workflow is repeatable, and vertical edits suit TikTok and Douyin. Documentary episodes should distinguish verified facts from AI visualizations and treat real people respectfully.
+
+For example, [阿辰档案 on Douyin](https://www.douyin.com/user/MS4wLjABAAAAYmUgIYxBJmRK8R3b-eNx5F4J1rjXxJi_Nj8StX0hvKi6o8GjWgrAkvY8TLVlTRPZ) displayed approximately 270K followers and 2.633M cumulative likes across 75 posts on December 30, 2026. This is an independent creator example, not Casefile Director's own performance or a guarantee of results. Test your own niche and measure viewer retention and feedback.
+
 ## Install
 Download and review this repository via **Code → Download ZIP**, then extract the folder and rename it `casefile-director` (SKILL.md must be directly inside). Use your Agent's trusted skill installation workflow. For Codex, use `.agents/skills/casefile-director` inside the project, or your host’s configured user-skill directory (existing installations may use `~/.codex/skills/casefile-director`); for Claude Code, use `.claude/skills/casefile-director` in your project. Back up any installed previous version first. Open a fresh Agent conversation.
 
