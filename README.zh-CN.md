@@ -1,36 +1,43 @@
-# 无脸男案件解说 · Casefile Director
+# 无脸男案件解说
 
-[English](README.md)
+[English](README.md) · **[下载 ZIP](https://github.com/BNB-LG/casefile-director/archive/refs/heads/main.zip)** · [实测记录](checks/RELEASE-TESTS.md)
 
-让 Agent 用 [LeapLark](https://leaplark.ai) 的真实视频生成模型制作有质感的无脸男案件解说。保留原版的资料核实、剧本、分镜、白模人物一致性、中文/英文配音、横竖屏剪辑、字幕和发布文案流程。
-
-## 先看效果
-
-**01 · 竖屏成片片段（9:16，16 秒）** — 此前制作的中文 AI 案件还原成片的静音节选，展示最终剪辑与字幕质感，并非本版本全片 API 实测。
-
-https://github.com/user-attachments/assets/a102fb83-00aa-4fc5-aaee-4418dadb7dc5
-
-**02 · 横屏电影感镜头（4 秒）** — 实际通过 LeapLark Seedance 2.0 Mini 视频 API 生成并成功下载的单镜头，不是整期成片。
+用 Casefile Director 把核实过的资料做成无脸白模案件解说，支持中文与英文。**新镜头需要调用 LeapLark 付费视频模型。**
 
 https://github.com/user-attachments/assets/aaff7aa2-46b0-4e5b-904f-ad2abf42f152
 
-[真实调用验收](checks/RELEASE-TESTS.md)
+**青色门前 · 4 秒。** 镜头跟着一位穿深色大衣的无脸人物走过石廊。这段虚构重现来自 LeapLark [Seedance 2.0 Mini 单镜头实测](checks/RELEASE-TESTS.md)。
 
-## 为什么值得尝试无脸男案件解说？
+## 安装
 
-无脸男 3D 风格的案件还原，不需要创作者真人出镜，又能形成统一、具有辨识度的视觉风格。通过「查证资料 → 剧本叙事 → AI 镜头还原 → 配音字幕」重复制作竖屏短视频，适合在抖音和 TikTok 测试新的短视频账号。真实案件应明确区分已证实事实和 AI 示意画面，尊重当事人。
+1. 解压上方 ZIP，检查后将文件夹改名为 `casefile-director`。已有同名版本请先备份。
+2. 将整个文件夹放到项目的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。打开文件夹就应看到 `SKILL.md`。
+3. 新开一次 Agent 对话。可以先做脚本和分镜，不下单。
 
-以抖音的独立创作者 [阿辰档案](https://www.douyin.com/user/MS4wLjABAAAAYmUgIYxBJmRK8R3b-eNx5F4J1rjXxJi_Nj8StX0hvKi6o8GjWgrAkvY8TLVlTRPZ) 为例，2026 年 12 月 30 日主页显示约 **27 万粉丝、263.3 万累计获赞、75 条作品**。这是同类创作的独立案例，不是本 Skill 的实测流量或起号收益承诺。
+> 用 $casefile-director 根据我提供的资料，策划一条 90 秒的中文竖屏案件解说。把已核实的事实与待查问题分开，始终跟拍同一位匿名人物。先给脚本和分镜，到此为止。不生成视频，不发布。
 
-## 如何使用
-1. 在 GitHub 点击 **Code → Download ZIP**，检查文件并解压，文件夹改名为 `casefile-director`，确保 SKILL.md 直接位于里面。Codex 导入项目的 `.agents/skills/casefile-director`，或已有的用户技能目录（旧安装可能使用 `~/.codex/skills/casefile-director`），Claude Code 项目导入 `.claude/skills/casefile-director`。其他 Agent 按自己的安装机制导入。已有同名版本先备份。
-2. 在 Agent 中接入 LeapLark 的视频调用能力；若已有可调用视频的连接，直接复用。也可以在安全环境变量配置 `LEAPLARK_API_KEY`，参考[官方接入文档](https://leaplark.ai/docs/ai.json)。只接入聊天模型不一定能调用视频接口；密钥不得粘贴到聊天或提交到仓库。
-3. 在新对话中说：
+## 制作影片
 
-> 用 $casefile-director 做一期 90 秒中文竖屏无脸男案件解说。先核实公开来源，统一白模人物、服装和场景，用 LeapLark 的 Seedance 生成镜头。给出预计费用，确认后生成；输出 MP4、SRT、来源清单和发布文案，不直接发布。
+**核对故事。** 给每个关键说法记下日期和出处，整理成[来源清单](references/direction.md)。区分当事人说法和调查结论，尊重真实人物，标注 AI 情景重现。
 
-也可以直接写明想要的模型、预算、时长。选好生成方案并得到对应授权后，生成真实镜头，下载并剪辑成片。剪辑、字幕、配音检查需要 Python、FFmpeg/ffprobe、Pillow 和已配置的语音环境或自备录音。
+**设计镜头。** 选择 9:16 或 16:9。固定人物、服装与地点，按[旁白](references/voice.md)安排节奏，再数还缺多少镜头。[五秒推门提示词](references/door-shot.txt)是另一份写作示例。
 
-若真实 API 明确返回钱包余额不足，显示可选[前往 LeapLark 充值](https://console.leaplark.ai/?lang=zh-CN#/wallet)。充值后在原对话说「已充值，继续」，检查原有任务记录及授权，再继续尚未完成的镜头。不会自动充值或重新生成已完成镜头。密钥缺失、权限不足、网络失败与余额不足分别给出明确提示。
+**确认视频预算。** 使用已接通 [LeapLark 视频接口](https://leaplark.ai/docs/ai.json)的 Agent，或在安全环境配置 `LEAPLARK_API_KEY`。只有聊天权限无法生成这些镜头。不要把密钥贴到聊天或仓库中。
 
-[技能入口](SKILL.md) · [视频调用与费用](references/leaplark.md) · [制作与剪辑](references/production.md) · [验收](checks/RELEASE-TESTS.md) · [权利说明](NOTICE.md)
+授权前核对模型、镜头数、每条时长、单价和总估价。估价无法保证扣费上限。匹配不到同规格价格就暂停核实。按[视频调用流程](references/leaplark.md)操作，保存原任务 ID。
+
+**剪辑交付。** 用已下载的视频素材、Python 3.10+、FFmpeg、ffprobe、Pillow 和合适的字体完成[本地剪辑与检查](references/production.md)。旁白可用自备录音，或另行配置有权使用的本地语音环境。保留 MP4、SRT 字幕、来源、提示词与费用记录。[发布文案](references/social.md)先存为本地草稿，发布要单独授权。
+
+## 竖屏剪辑
+
+**竖屏剪辑 · 16 秒。** 这是早期中文 AI 案件重现的静音节选，用来展示剪辑与字幕。它和首屏的单镜头来自两次不同制作。
+
+https://github.com/user-attachments/assets/a102fb83-00aa-4fc5-aaee-4418dadb7dc5
+
+## 安全续接任务
+
+只有接口明确提示余额不足时，才选择暂停或[前往钱包](https://console.leaplark.ai/?lang=zh-CN#/wallet)。手动充值后回原对话说「继续」，核对回执、最新价格和授权范围，只接着做未完成的镜头。不会自动充值。任务状态不明时不要重新下单。单独一个 403 不能证明余额不足。
+
+[技能入口](SKILL.md) · [验收记录](checks/RELEASE-TESTS.md) · [权利与来源](NOTICE.md)
+
+仓库尚未指定分发许可证。再分发代码或媒体前请先核实授权。
